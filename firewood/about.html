@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Firewood Splitting Simulator by Gavin Shapiro. Relax, split wood, and watch it stack. Play in your browser or download for iPhone and iPad.">
+  <meta name="theme-color" content="#fafaf8">
+  <title>Firewood Splitting Simulator — Screen Toys</title>
+  <link rel="icon" href="./about-assets/icon.png" type="image/png">
+  <style>
+    @font-face { font-family: Roboto; font-style: normal; font-weight: 100 900; font-display: swap; src: url('./about-assets/roboto-890de452.woff2') format('woff2'); }
+    @font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 100 700; font-display: swap; src: url('./about-assets/roboto-mono-daba0ce5.woff2') format('woff2'); }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; background: #fafaf8; color: #171918; }
+    body { margin: 0; font: 15px/1.65 'Roboto Mono', monospace; }
+    .page { width: min(920px, calc(100% - 48px)); margin: 32px auto; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover { color: #535651; }
+    a:focus-visible, video:focus-visible { outline: 2px solid #171918; outline-offset: 5px; }
+    header { padding-bottom: 24px; border-bottom: 1px solid #d4d6d0; }
+    .brand { display: inline-flex; align-items: center; gap: 20px; font: 500 52px/1.1 Roboto, Arial, sans-serif; letter-spacing: -.045em; text-decoration: none; }
+    .brand img { width: 62px; height: 44px; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 240px; align-items: start; gap: 52px; padding: 32px 0; }
+    .app-icon { width: 64px; height: 64px; border-radius: 14px; display: block; margin-bottom: 18px; }
+    h1 { font-size: clamp(25px, 3.4vw, 34px); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 700; }
+    p { margin: 0 0 18px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 24px 0 6px; font-weight: 500; }
+    .availability { font-size: 13px; color: #535651; margin-bottom: 24px; }
+    .data-use { font-size: 13px; color: #535651; margin: 0; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 886 / 1920; border-radius: 10px; background: #e5e5e1; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; border-top: 1px solid #d4d6d0; padding-top: 20px; font-size: 12px; color: #535651; }
+    footer p { margin: 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    @media (max-width: 650px) {
+      .page { width: calc(100% - 36px); margin: 22px auto; }
+      .brand { font-size: 40px; gap: 16px; }
+      .brand img { width: 48px; height: 34px; }
+      main { grid-template-columns: 1fr; gap: 28px; padding: 26px 0; }
+      video { width: min(100%, 240px); margin: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="https://screen.toys/" aria-label="Screen Toys home"><img src="./about-assets/screen-toys.svg" alt="" width="62" height="44"><span>screen toys</span></a>
+    </header>
+    <main>
+      <div>
+        <img class="app-icon" src="./about-assets/icon.png" alt="Firewood app icon" width="64" height="64">
+        <h1>Firewood Splitting Simulator</h1>
+        <p>Relax, split wood, and watch it stack. Free to play, and no ads — just oddly satisfying splits and sounds recorded from the real thing.</p>
+        <p>Tap to split, and drag to rotate the camera. An optional one-time purchase unlocks global leaderboards, achievements, Best Shapes, and additional wood types and environments.</p>
+        <div class="links"><a href="https://screen.toys/firewood/">Play in browser</a><a href="https://apps.apple.com/app/id6797562042">Apple App Store</a></div>
+        <p class="availability">Android coming soon</p>
+        <p class="data-use">On Android, Firewood requests access to your Google Play Games profile, scores, achievements, and saved game data for sign-in, leaderboards, achievements, and cloud syncing.</p>
+      </div>
+      <video controls playsinline preload="none" poster="./about-assets/preview.jpg" width="886" height="1920" aria-label="Firewood gameplay preview with splitting sounds and no dialogue">
+        <source src="./about-assets/preview.mp4" type="video/mp4">
+        <a href="./about-assets/preview.mp4">Watch the gameplay preview</a>.
+      </video>
+    </main>
+    <footer>
+      <p>Firewood Splitting Simulator by Gavin Shapiro</p>
+      <div class="footer-links"><a href="https://screen.toys/firewood/privacy-policy.html">Privacy Policy</a><a href="mailto:hello@screen.toys">Support</a></div>
+    </footer>
+  </div>
+</body>
+</html>
