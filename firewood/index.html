@@ -3,28 +3,66 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="description" content="Split firewood in 3D — an interactive Three.js experience" />
   <title>Firewood Splitting Simulator</title>
   <link rel="icon" type="image/png" href="./assets/favico-gVEU8cwR.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-C6RyM-i2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-6CV-pjIe.css">
+  <script type="module" crossorigin src="./assets/index-CyOyH0FR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CRASOSxn.css">
 </head>
 
 <body>
-  <div class="bottom-left-links">
-    <a class="app-store-link" href="https://apps.apple.com/us/app/firewood-splitting-simulator/id6797562042" target="_blank" rel="noopener noreferrer">
-      <img src="./assets/appstore-BWeZH5s2.png" alt="Download Firewood Splitting Simulator on the App Store" />
+  <svg class="badge-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="badge-tone" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0.909804 0 0 0 0  0 0.835294 0 0 0  0 0 0.690196 0 0  0.14 0.14 0.14 0.58 0" result="toned"/>
+        <feComposite in="toned" in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="play-icon-colors" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 4 4 0 0" result="colorOnly"/>
+        <feComposite in="colorOnly" in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+  <div id="menu-scrim" class="menu-scrim" hidden></div>
+  <div id="menu-shell" class="menu-shell" aria-label="Firewood menu">
+    <div id="menu-panel" class="menu-panel" aria-hidden="true" inert>
+      <div id="menu-main-view" class="menu-view">
+        <div class="paid-feature-grid">
+          <div class="paid-feature-list" aria-label="Mobile app features">
+            <button class="menu-row paid-feature" type="button" disabled>My Woodpile</button>
+            <button class="menu-row paid-feature" type="button" disabled>Best Shapes</button>
+            <button class="menu-row paid-feature" type="button" disabled>Leaderboards</button>
+            <button class="menu-row paid-feature" type="button" disabled>Achievements</button>
+            <button class="menu-row paid-feature" type="button" disabled>Wood types</button>
+            <button class="menu-row paid-feature" type="button" disabled>Environments</button>
+          </div>
+          <section class="mobile-feature-panel" aria-label="Mobile app only!">
+            <svg class="lock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10M6 10h12v10H6z"/></svg>
+            <p class="mobile-feature-label">Mobile app only!</p>
+            <nav class="panel-store-badges" aria-label="Download Firewood">
+    <a class="store-badge apple-badge" href="https://apps.apple.com/app/apple-store/id6797562042?pt=118595206&amp;ct=firewood_web&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="./assets/app-store-CVyK0T4N.svg" alt="Download on the App Store" width="120" height="40" /></a>
+    <a class="store-badge google-badge" href="https://play.google.com/store/apps/details?id=com.gavinshapiro.firewood&amp;utm_source=firewood_web&amp;utm_campaign=firewood_web" target="_blank" rel="noopener noreferrer">
+      <img src="./assets/google-play-BAXiFmDF.png" alt="Get it on Google Play" width="646" height="250" />
+      <img class="google-brand-colors" src="./assets/google-play-BAXiFmDF.png" alt="" aria-hidden="true" width="646" height="250" />
     </a>
-    <div class="credit-link-container pill-container">
-      <a href="https://www.instagram.com/shapiro500/" target="_blank">shapiro500</a>
-      <span class="separator">·</span>
-      <a href="https://screen.toys" target="_blank">more screen toys</a>
+  </nav>
+          </section>
+        </div>
+        <div class="menu-divider" role="separator"></div>
+        <a class="menu-row menu-link" href="https://screen.toys" target="_blank" rel="noopener noreferrer">More Screen Toys</a>
+        <a class="menu-row menu-link" href="https://www.instagram.com/shapiro500/" target="_blank" rel="noopener noreferrer">shapiro500</a>
+      </div>
     </div>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><span class="menu-toggle-line"></span><span class="menu-toggle-line"></span><span class="menu-toggle-line"></span></button>
   </div>
+  <nav id="footer-stores" class="footer-stores" aria-label="Get Firewood on mobile">
+    <a class="store-badge apple-badge" href="https://apps.apple.com/app/apple-store/id6797562042?pt=118595206&amp;ct=firewood_web&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="./assets/app-store-CVyK0T4N.svg" alt="Download on the App Store" width="120" height="40" /></a>
+    <a class="store-badge google-badge" href="https://play.google.com/store/apps/details?id=com.gavinshapiro.firewood&amp;utm_source=firewood_web&amp;utm_campaign=firewood_web" target="_blank" rel="noopener noreferrer">
+      <img src="./assets/google-play-BAXiFmDF.png" alt="Get it on Google Play" width="646" height="250" />
+      <img class="google-brand-colors" src="./assets/google-play-BAXiFmDF.png" alt="" aria-hidden="true" width="646" height="250" />
+    </a>
+  </nav>
   <div id="loading">
     <div class="loading-inner">
       <div class="loading-text">Loading assets…</div>
@@ -36,7 +74,11 @@
   </div>
   <div id="hint-overlay" class="hint-overlay" style="display:none;">
     <div class="hint-inner">
-      <div class="hint-line">&#8592; Drag to rotate &#8594;</div>
+      <div class="hint-line hint-rotate">
+        <svg class="menu-back-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+        <span>Drag to rotate</span>
+        <svg class="menu-back-arrow hint-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+      </div>
       <span class="hint-separator">&#10022;</span>
       <div class="hint-line hint-action">Click to split</div>
     </div>
