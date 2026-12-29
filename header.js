@@ -1,6 +1,7 @@
 (() => {
 const wordmark = document.querySelector('.wordmark-text');
 const wordmarkBox = document.querySelector('.brand-name');
+const logo = document.querySelector('.logo-mark');
 const header = document.querySelector('.header');
 const intro = document.querySelector('.intro-row');
 const baselineMarker = document.createElement('span');
@@ -45,23 +46,18 @@ function fitWordmark() {
     const style = getComputedStyle(wordmarkBox);
     const padding = parseFloat(style.paddingTop);
     const mobile = matchMedia('(max-width:700px)').matches;
-    const besideTitle = true;
-    const requested = mobile ? 56 : 110;
+    // On wide screens the app occupies the last gallery column.
+    const available = logo.offsetWidth + wordmarkBox.clientWidth;
+    const requested = Number(style.getPropertyValue('--wordmark-limit')) || (mobile ? 56 : 110);
     const requestedInk = measureWordmark(requested);
     const widthPerPixel = requestedInk.width / requested;
     const heightPerPixel = requestedInk.height / requested;
     const sideExtraPerPixel = (requestedInk.height - requestedInk.bodyHeight) / requested;
-    // The square follows the text's natural height, including equal padding.
-    // Solve width and height together so neither larger type nor a wrapped
-    // greeting gets squeezed into a fixed-height header.
-    for (let pass = 0; pass < 6; pass++) {
-      const greetingHeight = besideTitle ? 0 : intro.getBoundingClientRect().height;
-      const fittingSize = (header.clientWidth - 4 * padding - greetingHeight - 2) / (widthPerPixel + heightPerPixel + sideExtraPerPixel);
-      const fontSize = Math.max(12, Math.floor(Math.min(requested, fittingSize) * 10) / 10);
-      const ink = measureWordmark(fontSize);
-      const square = ink.height + 2 * padding + greetingHeight;
-      document.documentElement.style.setProperty('--logo-cell', square + 'px');
-    }
+    // Fit the logo square and the visible letters together, including both insets.
+    const fittingSize = (available - 4 * padding - 2) / (widthPerPixel + heightPerPixel + sideExtraPerPixel);
+    const fontSize = Math.max(12, Math.floor(Math.min(requested, fittingSize) * 10) / 10);
+    const ink = measureWordmark(fontSize);
+    document.documentElement.style.setProperty('--logo-cell', (ink.height + 2 * padding) + 'px');
   });
 }
 

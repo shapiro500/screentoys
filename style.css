@@ -262,9 +262,47 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
 }
 .store-links a:hover { border-color: currentColor; }
 .store-links a:focus-visible { outline-offset: 3px; }
+/* Let the buttons take the second column as the two-column gallery widens. */
+@media (min-width: 901px) and (max-width: 1179px) {
+  .app-row { grid-template-columns: auto 1fr calc(50% - 22px); }
+  .store-links a { flex: 1; }
+}
+/* Use the third gallery column for the app, keeping the full-width greeting
+   and the original header bounds for the interactive die. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1180px) {
+    /* Reserve the right frame border so the divider matches the gallery's 1px gap. */
+    .site { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 1px; }
+    [data-header-align="left"][data-logo-placement="wordmark"] .header {
+      --wordmark-limit: 150;
+      grid-column: 1 / -1;
+      grid-row: 1 / 3;
+      grid-template-rows: subgrid;
+      grid-template-columns: var(--logo-cell) minmax(0, 1fr) calc((100% + 1px) / 3);
+      grid-template-areas: 'intro intro intro' 'logo name .';
+    }
+    .toy-grid { grid-column: 1 / -1; }
+    .app-row {
+      position: relative;
+      grid-column: 3;
+      grid-row: 2;
+      grid-template-columns: auto 1fr;
+      align-content: center;
+      gap: 14px;
+      margin-bottom: 1px;
+      padding: 14px 22px;
+      border: 0;
+      border-left: 1px solid var(--line);
+    }
+    .app-row img { width: 48px; height: 48px; }
+    .app-info h2 { font-size: clamp(1rem, 1.28vw, 1.125rem); }
+    .store-links { grid-column: 1 / -1; }
+    .store-links a { flex: 1; padding-inline: 10px; }
+  }
+}
 @media (max-width: 820px) {
   .app-row { gap: 14px; }
-  .app-info h2 { font-size: 1rem; }
+  .app-info h2 { font-size: clamp(.9375rem, 2.13vw, 1rem); }
   .store-links { gap: 8px; }
   .store-links a { gap: 8px; padding: 0 10px; }
 }
