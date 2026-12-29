@@ -44,7 +44,7 @@ const introsPart2 = [
 const toys = [
     {
         title: "Spooky Bones",
-        launchMonth: "2026-07",
+        launchMonth: "2026-10",
         description: "A spooky skeleton dance extravaganza. Throw on some music and enjoy the bones.",
         videoSrc: "assets/bones.mp4",
         url: "/bones/"
@@ -104,17 +104,6 @@ const toys = [
 
 
 const root = document.documentElement;
-const themeButton = document.querySelector('.theme-toggle');
-let savedTheme;
-try { savedTheme = localStorage.getItem('screen-toys-theme'); } catch (_) {}
-const setTheme = theme => {
-  root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
-  themeButton.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-  themeButton.title = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-  try { localStorage.setItem('screen-toys-theme', root.dataset.theme); } catch (_) {}
-};
-setTheme(savedTheme || 'light');
-themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
 const pick = array => array[Math.floor(Math.random() * array.length)];
 const greeting = `${pick(introsPart1)} ${pick(introsPart2)}`;
