@@ -68,16 +68,22 @@
     }
 
     h1 {
-      max-width: 12ch;
-      margin: 0 0 30px;
-      font-size: clamp(2.25rem, 8vw, 4.4rem);
+      margin: 0 0 18px;
+      font-size: clamp(2.25rem, 8vw, 3.5rem);
       font-weight: normal;
       letter-spacing: -0.035em;
-      line-height: 0.98;
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 1.4rem;
+      font-weight: normal;
+      line-height: 1.25;
     }
 
     p {
-      margin: 0 0 20px;
+      margin: 0 0 12px;
       color: var(--ink-soft);
       font-size: clamp(1rem, 2.5vw, 1.1rem);
     }
@@ -91,6 +97,7 @@
 
     a {
       color: var(--ink);
+      overflow-wrap: anywhere;
       text-decoration-color: rgba(232, 213, 176, 0.5);
       text-decoration-thickness: 1px;
       text-underline-offset: 4px;
@@ -118,10 +125,6 @@
         padding: 28px 22px 30px;
         border-radius: 14px;
       }
-
-      h1 {
-        margin-bottom: 26px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -135,15 +138,21 @@
   <main>
     <h1>Privacy Policy</h1>
 
-    <p>Firewood Splitting Simulator has no ads or developer-operated servers, and we don&rsquo;t sell your data or track you for advertising. There&rsquo;s no separate Firewood account. Your settings and progress are saved on your device, with cloud syncing through Apple or Google when available.</p>
+    <p>You can play Firewood Splitting Simulator without an account. We don&rsquo;t show ads, sell your data or track you for advertising.</p>
 
-    <p>The app uses Apple Game Center and iCloud on iOS, and Google Play Games on Android, for sign-in, leaderboards, achievements, and cloud saves. These services process gaming profiles, scores, achievements, saved progress, and identifiers needed for syncing. Google&rsquo;s Play Games SDK also collects diagnostics and analytics to improve its services. The Google Play Data safety disclosures reflect these standard integrations.</p>
+    <h2>Your game</h2>
+    <p>Your device saves your progress. If you sign in, <a href="https://www.apple.com/legal/privacy/" aria-label="Apple privacy policy">Apple</a> or <a href="https://policies.google.com/privacy" aria-label="Google privacy policy">Google</a> syncs your saves, scores and achievements using your player name, profile ID and an ID for this copy of the game. Sign out to stop syncing.</p>
+    <p>We don&rsquo;t store your game saves on our servers. You can manage or delete cloud saves in iCloud or Google Play Games.</p>
+    <p>Apple or Google tells us if you bought Full Access. We never see your payment details.</p>
+    <p>On Android, Google collects usage and performance data to improve Play Games and Google Cast.</p>
 
-    <p>Optional purchases are handled by Apple or Google. The app checks purchase information to unlock or restore Full Access; we do not receive your payment details. These services handle information according to <a href="https://www.apple.com/legal/privacy/">Apple&rsquo;s Privacy Policy</a> and <a href="https://policies.google.com/privacy">Google&rsquo;s Privacy Policy</a>.</p>
+    <h2>Fireplace</h2>
+    <p>Anyone with your burn code or link can watch your fire. We store its timing and whether anyone was watching when you added wood.</p>
+    <p>Tap <strong>Stop sharing</strong> to delete the code and those details. Otherwise, they expire 24 hours after the fire goes out.</p>
+    <p>AirPlay and Google Cast use fire timing and sound settings for TV playback. AirPlay session data expires two minutes after the video is due to end.</p>
+    <p>The game checks the time with screen.toys to keep scores fair. <a href="https://www.cloudflare.com/privacypolicy/" aria-label="Cloudflare privacy policy">Cloudflare</a> hosts Fireplace. We encrypt connections and limit requests by IP address to prevent abuse.</p>
 
-    <p>Because we do not collect or store your personal game data on developer-operated servers, there is no such data for us to retain or delete. Data stored by Apple or Google can be managed or deleted through their account and privacy controls.</p>
-
-    <p class="contact"><a href="https://screen.toys/">screen.toys</a></p>
+    <p class="contact"><a href="https://screen.toys/" title="Choose Contact on screen.toys for privacy questions">screen.toys</a></p>
 
   </main>
 </body>
